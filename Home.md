@@ -24,7 +24,7 @@ Frontend (Templates/JS) → API Layer → Service Layer → Database Layer
 
 ### 4-Layer Architecture
 1. **Frontend Layer**: React 기반 사용자 인터페이스
-2. **API Layer**: RESTful API (Flask)
+2. **API Layer**: RESTful API (FastAPI)
 3. **Service Layer**: 비즈니스 로직 처리
 4. **Database Layer**: SQLite 데이터 저장소
 
@@ -68,7 +68,7 @@ Frontend (Templates/JS) → API Layer → Service Layer → Database Layer
 
 ### Backend
 - **Python 3.8+**: 메인 개발 언어
-- **Flask 2.0+**: 웹 프레임워크
+- **FastAPI**: 현대적 웹 프레임워크 (ASGI)
 - **SQLite**: 데이터베이스
 - **SQLAlchemy**: ORM
 - **Gemini API**: AI 크롤링

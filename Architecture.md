@@ -70,6 +70,7 @@ templates/
 - **Bootstrap 5**: 반응형 UI 프레임워크
 - **Chart.js**: 데이터 시각화
 - **JavaScript ES6+**: 모던 클라이언트 로직
+- **FastAPI**: ASGI 기반 API 서버
 
 ### 2. API Layer
 RESTful API 엔드포인트를 제공하는 계층입니다.
@@ -336,14 +337,14 @@ Dashboard Load → Frontend → API Layer → Service Layer → Database → Cha
 
 ### 개발 환경
 - **Python 3.8+**: 메인 개발 언어
-- **Flask**: 웹 프레임워크
+- **FastAPI**: 웹 프레임워크
 - **SQLAlchemy**: ORM
 - **Git**: 버전 관리
 
 ### 배포 환경
 - **Docker**: 컨테이너화
 - **Nginx**: 리버스 프록시
-- **Gunicorn**: WSGI 서버
+- **Uvicorn**: ASGI 서버
 - **Supervisor**: 프로세스 관리
 
 ---

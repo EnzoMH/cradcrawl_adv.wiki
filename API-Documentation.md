@@ -4,11 +4,16 @@ Advanced Crawling System의 모든 API 엔드포인트에 대한 상세 문서�
 
 ## 🔗 Base URL
 ```
-http://localhost:5000/api
+http://localhost:8000/api
 ```
 
 ## 🔐 인증
 현재 버전에서는 별도의 인증이 필요하지 않습니다. 향후 JWT 토큰 기반 인증이 추가될 예정입니다.
+
+## 📖 자동 API 문서
+FastAPI는 자동으로 API 문서를 생성합니다:
+- **Swagger UI**: http://localhost:8000/docs
+- **ReDoc**: http://localhost:8000/redoc
 
 ## 📊 응답 형식
 모든 API는 JSON 형식으로 응답합니다.
@@ -211,19 +216,21 @@ GET /api/statistics/trends?period=30d
 
 ### Python 예시
 ```python
-import requests
+import httpx
 
-# 조직 목록 조회
-response = requests.get('http://localhost:5000/api/organizations')
-data = response.json()
+# 비동기 클라이언트 사용
+async with httpx.AsyncClient() as client:
+    # 조직 목록 조회
+    response = await client.get('http://localhost:8000/api/organizations')
+    data = response.json()
 
-# 새 조직 생성
-new_org = {
-    "name": "새로운 교회",
-    "category": "교회",
-    "address": "서울시 강남구"
-}
-response = requests.post('http://localhost:5000/api/organizations', json=new_org)
+    # 새 조직 생성
+    new_org = {
+        "name": "새로운 교회",
+        "category": "교회",
+        "address": "서울시 강남구"
+    }
+    response = await client.post('http://localhost:8000/api/organizations', json=new_org)
 ```
 
 ### JavaScript 예시
@@ -259,7 +266,7 @@ POST /api/organizations/bulk-update
 WebSocket을 통한 실시간 진행률 업데이트:
 
 ```javascript
-const socket = new WebSocket('ws://localhost:5000/ws/enrichment');
+const socket = new WebSocket('ws://localhost:8000/ws/enrichment');
 socket.onmessage = function(event) {
     const data = JSON.parse(event.data);
     updateProgress(data.progress);

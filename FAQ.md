@@ -30,18 +30,18 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Q3. 포트 5000이 이미 사용 중이라는 오류가 나옵니다.
+### Q3. 포트 8000이 이미 사용 중이라는 오류가 나옵니다.
 **A:** 다른 포트를 사용하거나 기존 프로세스를 종료하세요:
 
 ```bash
 # 다른 포트 사용
-python crm_app.py --port 8000
+uvicorn crm_app:app --port 8001
 
 # Windows에서 포트 사용 프로세스 확인
-netstat -ano | findstr :5000
+netstat -ano | findstr :8000
 
 # macOS/Linux에서 포트 사용 프로세스 확인
-lsof -i :5000
+lsof -i :8000
 ```
 
 ## 📡 크롤링 관련
@@ -102,13 +102,13 @@ REINDEX;
 
 ```bash
 # Excel 형식
-curl "http://localhost:5000/api/organizations/export?format=excel"
+curl "http://localhost:8000/api/organizations/export?format=excel"
 
 # CSV 형식
-curl "http://localhost:5000/api/organizations/export?format=csv"
+curl "http://localhost:8000/api/organizations/export?format=csv"
 
 # JSON 형식
-curl "http://localhost:5000/api/organizations/export?format=json"
+curl "http://localhost:8000/api/organizations/export?format=json"
 ```
 
 ### Q9. 중복 데이터를 어떻게 제거하나요?
@@ -173,8 +173,15 @@ GET /api/organizations?page=1&limit=20
 
 ```python
 # crm_app.py에서 CORS 설정
-from flask_cors import CORS
-CORS(app, origins=['http://localhost:3000'])
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 ```
 
 ## 🎨 UI/UX 관련
@@ -203,7 +210,7 @@ Cmd + Shift + R (macOS)
 ```env
 # .env 파일 설정
 SECRET_KEY=your_strong_secret_key_here
-FLASK_ENV=production
+FASTAPI_ENV=production
 DEBUG=False
 ```
 

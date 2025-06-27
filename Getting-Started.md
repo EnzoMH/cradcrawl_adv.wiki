@@ -57,7 +57,7 @@ DATABASE_URL=sqlite:///database/churches_crm.db
 GEMINI_API_KEY=your_gemini_api_key_here
 
 # 애플리케이션 설정
-FLASK_ENV=development
+FASTAPI_ENV=development
 SECRET_KEY=your_secret_key_here
 
 # 로깅 설정
@@ -76,21 +76,21 @@ python database/migration.py
 ### 개발 모드 실행
 
 ```bash
-python crm_app.py
+uvicorn crm_app:app --reload --host 0.0.0.0 --port 8000
 ```
 
-웹 브라우저에서 `http://localhost:5000`으로 접속하세요.
+웹 브라우저에서 `http://localhost:8000`으로 접속하세요.
 
 ### 프로덕션 모드 실행
 
 ```bash
-python app.py
+uvicorn crm_app:app --host 0.0.0.0 --port 8000
 ```
 
 ## 📱 첫 사용법
 
 ### 1. 대시보드 접속
-- 브라우저에서 `http://localhost:5000` 접속
+- 브라우저에서 `http://localhost:8000` 접속
 - 메인 대시보드에서 시스템 상태 확인
 
 ### 2. 조직 관리
@@ -136,12 +136,12 @@ python app.py
 
 #### 1. 포트 충돌 오류
 ```
-Error: Port 5000 is already in use
+Error: Port 8000 is already in use
 ```
 **해결방법:**
 ```bash
 # 다른 포트 사용
-python crm_app.py --port 8000
+uvicorn crm_app:app --port 8001
 ```
 
 #### 2. 데이터베이스 연결 오류

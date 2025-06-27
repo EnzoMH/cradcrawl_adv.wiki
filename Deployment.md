@@ -50,7 +50,7 @@ RUN python database/migration.py
 EXPOSE 5000
 
 # 애플리케이션 실행
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "crm_app:app"]
+CMD ["uvicorn", "crm_app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
 ```
 
 ### Docker Compose 설정
@@ -62,12 +62,12 @@ services:
   web:
     build: .
     ports:
-      - "5000:5000"
+      - "8000:8000"
     volumes:
       - ./database:/app/database
       - ./logs:/app/logs
     environment:
-      - FLASK_ENV=production
+      - FASTAPI_ENV=production
       - SECRET_KEY=${SECRET_KEY}
     restart: unless-stopped
     
@@ -113,14 +113,14 @@ source venv/bin/activate
 
 # 의존성 설치
 pip install -r requirements.txt
-pip install gunicorn
+pip install uvicorn[standard]
 ```
 
 ### 2. 환경 변수 설정
 ```bash
 # .env 파일 생성
 cat > .env << EOF
-FLASK_ENV=production
+FASTAPI_ENV=production
 SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')
 DATABASE_URL=sqlite:///database/churches_crm.db
 LOG_LEVEL=INFO
@@ -133,12 +133,12 @@ EOF
 python database/migration.py
 ```
 
-### 4. Gunicorn 설정
+### 4. Uvicorn 설정
 ```bash
-# gunicorn.conf.py
-bind = "127.0.0.1:5000"
+# uvicorn.conf.py
+bind = "127.0.0.1:8000"
 workers = 4
-worker_class = "sync"
+worker_class = "uvicorn.workers.UvicornWorker"
 worker_connections = 1000
 max_requests = 1000
 max_requests_jitter = 100
@@ -161,7 +161,7 @@ User=www-data
 Group=www-data
 WorkingDirectory=/opt/advanced_crawling
 Environment=PATH=/opt/advanced_crawling/venv/bin
-ExecStart=/opt/advanced_crawling/venv/bin/gunicorn --config gunicorn.conf.py crm_app:app
+ExecStart=/opt/advanced_crawling/venv/bin/uvicorn crm_app:app --host 127.0.0.1 --port 8000 --workers 4
 ExecReload=/bin/kill -s HUP $MAINPID
 Restart=always
 RestartSec=3
@@ -188,7 +188,7 @@ server {
     server_name your-domain.com;
     
     location / {
-        proxy_pass http://127.0.0.1:5000;
+        proxy_pass http://127.0.0.1:8000;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

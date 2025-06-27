@@ -10,7 +10,7 @@ Advanced Crawling System의 프론트엔드 개발 및 커스터마이징 가이
 - **JavaScript ES6+**: 모던 클라이언트 로직
 - **Bootstrap 5**: 반응형 UI 프레임워크
 - **Chart.js**: 데이터 시각화
-- **Jinja2**: 서버사이드 템플릿
+- **Jinja2**: 서버사이드 템플릿 (FastAPI 지원)
 
 ### 디렉토리 구조
 ```
@@ -53,17 +53,17 @@ templates/
 
 ### 2. 로컬 개발 서버
 ```bash
-# Flask 개발 서버 실행
-python crm_app.py
+# FastAPI 개발 서버 실행
+uvicorn crm_app:app --reload --host 0.0.0.0 --port 8000
 
 # 브라우저에서 접속
-http://localhost:5000
+http://localhost:8000
 ```
 
 ### 3. 핫 리로드 설정
-```python
-# crm_app.py에서 디버그 모드 활성화
-app.run(debug=True, host='0.0.0.0', port=5000)
+```bash
+# 개발 모드에서 자동 리로드 활성화
+uvicorn crm_app:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ## 📱 HTML 템플릿 구조
