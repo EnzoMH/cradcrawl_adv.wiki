@@ -2,7 +2,7 @@
 
 ![Advanced Crawling](https://img.shields.io/badge/Version-2.0.0-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.8+-green.svg)
-![Flask](https://img.shields.io/badge/Flask-2.0+-red.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-teal.svg)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
 
 ## 🎯 프로젝트 개요
