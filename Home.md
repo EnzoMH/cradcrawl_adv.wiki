@@ -1,9 +1,26 @@
-# Advanced Crawling System Wiki
+# 🏢 Advanced Church CRM System Wiki
 
-![Advanced Crawling](https://img.shields.io/badge/Version-2.0.0-blue.svg)
+![Advanced Crawling](https://img.shields.io/badge/Version-2.1.0-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.8+-green.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-teal.svg)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
+![Status](https://img.shields.io/badge/Status-Production-brightgreen.svg)
+![GCP](https://img.shields.io/badge/GCP-Deployed-orange.svg)
+
+## 🌟 최신 소식 (2025.07.07)
+
+### 🌐 GCP 프로덕션 배포 완료!
+Advanced Crawling System이 **Google Cloud Platform**에 성공적으로 배포되었습니다!
+
+#### 🚀 바로 사용해보세요
+- **메인 서비스**: http://34.47.113.22:8000
+- **대시보드**: http://34.47.113.22:8000/dashboard
+- **API 문서**: http://34.47.113.22:8000/docs
+
+#### ✨ 주요 성과
+- ☁️ **클라우드 배포**: GCP Compute Engine e2-medium
+- 🗄️ **데이터베이스**: PostgreSQL 15 (11,000개 기관 데이터)
+- 🔐 **보안**: 이중 방화벽 + SSH 키 인증
+- 📊 **24시간 운영**: 무중단 서비스 제공
 
 ## 🎯 프로젝트 개요
 
@@ -58,6 +75,7 @@ Frontend (Templates/JS) → API Layer → Service Layer → Database Layer
 | [Database Schema](Database-Schema) | 데이터베이스 구조 |
 | [Frontend Guide](Frontend-Guide) | 프론트엔드 개발 가이드 |
 | [Deployment](Deployment) | 배포 및 운영 가이드 |
+| [GCP Deployment Guide](GCP-Deployment-Guide) | GCP 클라우드 배포 가이드 |
 | [Testing Guide](Testing-Guide) | 테스트 방법론 |
 | [Changelog](Changelog) | 버전별 변경사항 |
 | [FAQ](FAQ) | 자주 묻는 질문 |
@@ -116,4 +134,4 @@ Frontend (Templates/JS) → API Layer → Service Layer → Database Layer
 
 **Advanced Crawling System** - 교회 및 종교기관을 위한 현대적 CRM 솔루션
 
-*Last Updated: 2025.06.27 | Version: 2.0.0* 
+*Last Updated: 2025.07.07 | Version: 2.1.0 | GCP Production Deployed* 

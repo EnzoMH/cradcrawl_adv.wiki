@@ -73,7 +73,19 @@ python database/migration.py
 
 ## 🚀 애플리케이션 실행
 
-### 개발 모드 실행
+### 클라우드 서비스 접속 (권장)
+
+**프로덕션 환경**이 GCP에 배포되어 있어 바로 사용할 수 있습니다:
+
+```
+🌐 메인 서비스: http://34.47.113.22:8000
+📊 대시보드: http://34.47.113.22:8000/dashboard
+🏢 기관 관리: http://34.47.113.22:8000/organizations
+📚 API 문서: http://34.47.113.22:8000/docs
+💚 헬스체크: http://34.47.113.22:8000/health
+```
+
+### 로컬 개발 모드 실행
 
 ```bash
 uvicorn crm_app:app --reload --host 0.0.0.0 --port 8000
